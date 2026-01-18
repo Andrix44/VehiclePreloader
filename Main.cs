@@ -1,6 +1,7 @@
 ﻿using GHPC.Mission;
 using MelonLoader;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using VehiclePreloader;
 
 [assembly: MelonInfo(typeof(Mod), "Vehicle Preloader", "1.0.0", "ATLAS")]
@@ -21,7 +22,7 @@ namespace VehiclePreloader
 
             foreach (var unit in all_units)
             {
-                unit.PrefabReference.LoadAssetAsync<GameObject>().WaitForCompletion();
+                Addressables.LoadAssetAsync<GameObject>(unit.PrefabReference).WaitForCompletion();
             }
 
             done = true;
